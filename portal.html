@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Student Portal | KATMAN College of Health Sciences and Technology</title>
+<style>
+:root{--g:#123d32;--g2:#1e5b49;--r:#c83d3d;--gold:#e6b83f;--bg:#f4f6f3;--ink:#17231f;--muted:#66746d;--line:#e1e7e1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.5}
+.top{background:#09271f;color:#dbe7df;padding:9px 5%;font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{background:white;border-bottom:1px solid var(--line)}.head{max-width:1150px;margin:auto;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--g)}.crest{width:48px;height:48px;border-radius:50%;background:var(--g);border:4px solid var(--gold);color:white;display:grid;place-items:center;font-weight:900;font-size:22px}.brand strong{display:block;font: bold 14px Georgia,serif;max-width:300px;line-height:1.2}.brand small{font-size:9px;color:var(--r);font-weight:bold;letter-spacing:1px}
+.back{color:var(--g);font-size:13px;font-weight:bold;text-decoration:none}.hero{background:linear-gradient(110deg,var(--g),var(--g2));color:white;padding:34px 22px}.hero-inner{max-width:1100px;margin:auto}.hero small{color:var(--gold);letter-spacing:2px;text-transform:uppercase;font-weight:bold}.hero h1{font: bold 34px Georgia,serif;margin:8px 0}.hero p{margin:0;color:#d7e5dc;font-size:14px}
+main{max-width:1100px;margin:30px auto;padding:0 22px 55px}.notice{background:#fff8e5;border:1px solid #efdaa0;border-left:4px solid var(--gold);padding:13px 16px;border-radius:5px;font-size:12px;color:#66501c;margin-bottom:22px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.tab{border:1px solid var(--line);background:#fff;color:var(--g);padding:12px 17px;border-radius:5px;font-weight:bold;cursor:pointer;font-size:13px}.tab.active{background:var(--g);color:#fff;border-color:var(--g)}
+.panel{display:none;background:white;border:1px solid var(--line);border-radius:8px;padding:25px;box-shadow:0 8px 30px rgba(10,40,30,.05)}.panel.active{display:block}.panel h2{font: bold 25px Georgia,serif;color:var(--g);margin:0 0 6px}.intro{font-size:13px;color:var(--muted);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}.field.full{grid-column:1/-1}label{display:block;font-size:12px;font-weight:bold;color:#34463f;margin-bottom:6px}input,select,textarea{width:100%;border:1px solid #d9e1da;border-radius:4px;padding:12px;font:inherit;font-size:13px;background:white;color:var(--ink)}input:focus,select:focus,textarea:focus{outline:2px solid #b5d0bd;border-color:var(--g2)}input[type=file]{padding:9px;background:#fafcf9}small.help{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+.section-title{grid-column:1/-1;border-bottom:1px solid var(--line);padding:13px 0 7px;margin-top:6px;color:var(--r);font-size:11px;text-transform:uppercase;letter-spacing:1.4px;font-weight:900}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.btn{border:0;border-radius:4px;padding:12px 18px;background:var(--r);color:white;font-weight:bold;cursor:pointer;font-size:13px}.btn.secondary{background:#eaf1eb;color:var(--g)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.result{display:none;margin-top:20px;padding:20px;border:1px solid #b7d5bd;background:#f0f8f1;border-radius:6px}.result.show{display:block}.result h3{margin:0 0 8px;color:var(--g);font: bold 20px Georgia,serif}.ref{font-size:22px;font-weight:900;letter-spacing:1px;color:var(--r)}.result p{font-size:13px;color:#42574a}
+.footer{text-align:center;background:#09271f;color:#b8c9bf;padding:20px;font-size:11px}.footer a{color:white}
+@media(max-width:650px){.head{align-items:flex-start}.brand strong{font-size:11px}.back{font-size:11px}.hero h1{font-size:28px}.grid{grid-template-columns:1fr}.field.full,.section-title{grid-column:auto}.panel{padding:18px}.tab{flex:1;min-width:130px}}
+@media print{.top,header,.hero,.tabs,.notice,.actions,.footer{display:none!important}body{background:white}.panel{display:none!important}.panel.active{display:block!important;border:0;box-shadow:none}main{margin:0;padding:0}.result{display:block!important}}
+</style></head>
+<body>
+<div class="top"><span>KATMAN College of Health Sciences and Technology</span><span>P.O. Box 795, Bwari, FCT, Abuja, Nigeria</span></div>
+<header><div class="head"><a class="brand" href="index.html"><span class="crest">K</span><span><strong>KATMAN COLLEGE OF HEALTH SCIENCES AND TECHNOLOGY</strong><small>LEARNING • SERVICE • HEALTH</small></span></a><a class="back" href="index.html">← Back to college website</a></div></header>
+<div class="hero"><div class="hero-inner"><small>Student services</small><h1>Student Registration Portal</h1><p>Admission application and returning-student course registration.</p></div></div>
+<main>
+<div class="notice"><strong>Prototype notice:</strong> This portal demonstrates the registration workflow in this browser only. It does not submit data to the College, issue an official admission, verify payments or securely authenticate students. A production portal requires an approved server, database and College administrator.</div>
+<div class="tabs" role="tablist"><button class="tab active" data-tab="admission" type="button">New student admission</button><button class="tab" data-tab="returning" type="button">Returning student registration</button><button class="tab" data-tab="lookup" type="button">Application / registration lookup</button></div>
+<section class="panel active" id="admission">
+<h2>New student admission application</h2><p class="intro">Complete the form carefully. Fields marked * are required. Keep the generated reference for your records.</p>
+<form id="admissionForm"><div class="grid">
+<div class="section-title">Personal information</div>
+<div class="field"><label for="a-surname">Surname *</label><input id="a-surname" required autocomplete="family-name"></div>
+<div class="field"><label for="a-first">First name *</label><input id="a-first" required autocomplete="given-name"></div>
+<div class="field"><label for="a-other">Other name</label><input id="a-other"></div>
+<div class="field"><label for="a-dob">Date of birth *</label><input id="a-dob" type="date" required></div>
+<div class="field"><label for="a-gender">Gender *</label><select id="a-gender" required><option value="">Select gender</option><option>Female</option><option>Male</option><option>Prefer not to say</option></select></div>
+<div class="field"><label for="a-phone">Phone number *</label><input id="a-phone" type="tel" required></div>
+<div class="field"><label for="a-email">Email address *</label><input id="a-email" type="email" required></div>
+<div class="field full"><label for="a-address">Residential address *</label><input id="a-address" required></div>
+<div class="section-title">Programme and qualifications</div>
+<div class="field"><label for="a-programme">Programme applying for *</label><select id="a-programme" required><option value="">Choose programme</option><option>Community Health</option><option>Dental Therapy</option><option>Health Information Management</option><option>Environmental Health Technology</option><option>Nutrition and Dietetics</option><option>Other / To be confirmed</option></select></div>
+<div class="field"><label for="a-session">Admission session *</label><select id="a-session" required><option value="">Choose session</option><option>2026/2027</option><option>2027/2028</option><option>Other / To be confirmed</option></select></div>
+<div class="field"><label for="a-olevel">O'Level qualification *</label><select id="a-olevel" required><option value="">Select</option><option>WAEC</option><option>NECO</option><option>NABTEB</option><option>Other</option></select></div>
+<div class="field"><label for="a-jamb">JAMB / UTME registration number</label><input id="a-jamb"></div>
+<div class="field"><label for="a-result">Upload O'Level result (demo)</label><input id="a-result" type="file" accept=".pdf,.jpg,.jpeg,.png"><small class="help">File is not uploaded to a server in this prototype.</small></div>
+<div class="field"><label for="a-passport">Upload passport photograph (demo)</label><input id="a-passport" type="file" accept=".jpg,.jpeg,.png"><small class="help">File is not uploaded to a server in this prototype.</small></div>
+<div class="field full"><label for="a-declaration"><input id="a-declaration" type="checkbox" required style="width:auto;margin-right:8px">I confirm that the information supplied is accurate to the best of my knowledge. *</label></div>
+</div><div class="actions"><button class="btn" type="submit">Generate application reference</button><button class="btn secondary" type="reset">Clear form</button></div></form>
+<div class="result" id="admissionResult"><h3>Application draft created</h3><div>Your reference (local demo):</div><div class="ref" id="admissionRef"></div><p id="admissionSummary"></p><p><strong>Important:</strong> This is a locally generated demonstration reference, not an official College application number. Contact the College to confirm the approved application process.</p><button class="btn secondary" type="button" onclick="window.print()">Print this page</button></div>
+</section>
+<section class="panel" id="returning">
+<h2>Returning student course registration</h2><p class="intro">Enter your student details and select courses for the current semester. Course selections here are a draft only until connected to the College's approved student records system.</p>
+<form id="returningForm"><div class="grid">
+<div class="section-title">Student information</div>
+<div class="field"><label for="r-matric">Matriculation / student number *</label><input id="r-matric" required placeholder="Enter your student number"></div>
+<div class="field"><label for="r-surname">Surname *</label><input id="r-surname" required></div>
+<div class="field"><label for="r-first">First name *</label><input id="r-first" required></div>
+<div class="field"><label for="r-email">Registered email *</label><input id="r-email" type="email" required></div>
+<div class="field"><label for="r-programme">Programme *</label><select id="r-programme" required><option value="">Choose programme</option><option>Community Health</option><option>Dental Therapy</option><option>Health Information Management</option><option>Environmental Health Technology</option><option>Nutrition and Dietetics</option><option>Other / To be confirmed</option></select></div>
+<div class="field"><label for="r-level">Current level *</label><select id="r-level" required><option value="">Choose level</option><option>100 Level</option><option>200 Level</option><option>300 Level</option><option>400 Level</option><option>Other</option></select></div>
+<div class="field"><label for="r-session">Academic session *</label><select id="r-session" required><option value="">Choose session</option><option>2026/2027</option><option>2027/2028</option></select></div>
+<div class="field"><label for="r-semester">Semester *</label><select id="r-semester" required><option value="">Choose semester</option><option>First Semester</option><option>Second Semester</option></select></div>
+<div class="section-title">Course selection</div>
+<div class="field full"><label for="r-courses">Course codes and titles *</label><textarea id="r-courses" rows="5" required placeholder="Enter each approved course on a new line, e.g.&#10;CHT 201 — Course title&#10;BIO 203 — Course title"></textarea><small class="help">Use the course list approved by your department. The portal does not yet validate course codes or credit units.</small></div>
+<div class="field full"><label><input id="r-declaration" type="checkbox" required style="width:auto;margin-right:8px">I confirm these are the courses approved for my level and semester. *</label></div>
+</div><div class="actions"><button class="btn" type="submit">Create course registration draft</button><button class="btn secondary" type="reset">Clear form</button></div></form>
+<div class="result" id="returningResult"><h3>Course registration draft created</h3><div>Your draft reference:</div><div class="ref" id="returningRef"></div><p id="returningSummary"></p><p><strong>Important:</strong> This is not an official course registration. Confirm courses and submit through the College's approved system when available.</p><button class="btn secondary" type="button" onclick="window.print()">Print this page</button></div>
+</section>
+<section class="panel" id="lookup">
+<h2>Find a saved demo reference</h2><p class="intro">Look up an application or course-registration reference created in this browser on this device.</p>
+<form id="lookupForm"><div class="grid"><div class="field full"><label for="lookupRef">Reference number *</label><input id="lookupRef" required placeholder="e.g. KAT-ADM-2026-123456"></div></div><div class="actions"><button class="btn" type="submit">Search reference</button></div></form>
+<div class="result" id="lookupResult"><h3 id="lookupTitle">Reference found</h3><p id="lookupDetails"></p></div>
+</section>
+</main>
+<div class="footer">© <span id="year"></span> KATMAN College of Health Sciences and Technology · P.O. Box 795, Bwari, FCT, Abuja, Nigeria<br><a href="index.html">Return to college homepage</a></div>
+<script>
+const tabs=[...document.querySelectorAll('.tab')];
+tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>x.classList.toggle('active',x===t));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===t.dataset.tab));}));
+const storeKey='katman_portal_demo_records_v1';
+function records(){try{return JSON.parse(localStorage.getItem(storeKey)||'{}')}catch(e){return {}}}
+function saveRecord(ref,data){const all=records();all[ref]=data;localStorage.setItem(storeKey,JSON.stringify(all))}
+function makeRef(prefix){return `KAT-${prefix}-${new Date().getFullYear()}-${Math.floor(100000+Math.random()*900000)}`}
+function value(id){return document.getElementById(id).value.trim()}
+document.getElementById('admissionForm').addEventListener('submit',e=>{
+ e.preventDefault();if(!e.currentTarget.reportValidity())return;
+ const ref=makeRef('ADM'),data={type:'Admission application draft',name:[value('a-surname'),value('a-first'),value('a-other')].filter(Boolean).join(' '),programme:value('a-programme'),session:value('a-session'),created:new Date().toLocaleString()};
+ saveRecord(ref,data);document.getElementById('admissionRef').textContent=ref;document.getElementById('admissionSummary').textContent=`Applicant: ${data.name} · Programme: ${data.programme} · Session: ${data.session} · Created: ${data.created}`;
+ document.getElementById('admissionResult').classList.add('show');document.getElementById('admissionResult').scrollIntoView({behavior:'smooth',block:'center'});
+});
+document.getElementById('returningForm').addEventListener('submit',e=>{
+ e.preventDefault();if(!e.currentTarget.reportValidity())return;
+ const ref=makeRef('REG'),courses=value('r-courses').split('\n').map(x=>x.trim()).filter(Boolean);
+ const data={type:'Course registration draft',name:[value('r-surname'),value('r-first')].join(' '),studentNumber:value('r-matric'),programme:value('r-programme'),level:value('r-level'),session:value('r-session'),semester:value('r-semester'),courses,created:new Date().toLocaleString()};
+ saveRecord(ref,data);document.getElementById('returningRef').textContent=ref;document.getElementById('returningSummary').textContent=`Student: ${data.name} (${data.studentNumber}) · ${data.programme} · ${data.level} · ${data.session}, ${data.semester} · ${courses.length} course(s) · Created: ${data.created}`;
+ document.getElementById('returningResult').classList.add('show');document.getElementById('returningResult').scrollIntoView({behavior:'smooth',block:'center'});
+});
+document.getElementById('lookupForm').addEventListener('submit',e=>{
+ e.preventDefault();const ref=value('lookupRef').toUpperCase(),data=records()[ref],box=document.getElementById('lookupResult');
+ box.classList.add('show');
+ if(!data){document.getElementById('lookupTitle').textContent='Reference not found';document.getElementById('lookupDetails').textContent='No matching demo record was found in this browser. It may have been created on another device or browser.';return;}
+ document.getElementById('lookupTitle').textContent=data.type;document.getElementById('lookupDetails').textContent=`${data.name||''} · ${data.programme||''} · ${data.session||''} · Created: ${data.created||''}`;
+});
+document.getElementById('year').textContent=new Date().getFullYear();
+</script></body></html>
