@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Application Fee Payment | KATMAN College</title>
+  <style>
+    :root { --navy:#10243b; --gold:#c99a35; --ink:#182433; --muted:#627184; --line:#dce3ea; --paper:#f5f7fa; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Arial,Helvetica,sans-serif; background:var(--paper); color:var(--ink); line-height:1.55; }
+    header { background:var(--navy); color:#fff; padding:26px 18px; text-align:center; border-bottom:5px solid var(--gold); }
+    header h1 { margin:0 0 6px; font-size:clamp(20px,4vw,28px); }
+    header p { margin:0; opacity:.9; }
+    main { width:min(760px, calc(100% - 28px)); margin:26px auto 44px; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:22px; margin-bottom:18px; box-shadow:0 5px 18px rgba(16,36,59,.05); }
+    h2 { color:var(--navy); margin:0 0 14px; font-size:21px; }
+    .amount { font-size:34px; font-weight:800; color:var(--navy); margin:0; }
+    .hint { color:var(--muted); margin:4px 0 0; font-size:14px; }
+    dl { margin:12px 0 0; }
+    .detail { display:flex; justify-content:space-between; gap:16px; padding:12px 0; border-bottom:1px solid var(--line); }
+    .detail:last-child { border-bottom:0; }
+    dt { color:var(--muted); }
+    dd { margin:0; font-weight:700; text-align:right; overflow-wrap:anywhere; }
+    .notice { background:#fff8e8; border:1px solid #ecd49a; border-radius:10px; padding:13px 15px; font-size:14px; }
+    label { display:block; font-weight:700; margin:14px 0 6px; }
+    input, select { width:100%; padding:12px; border:1px solid #bdc9d5; border-radius:8px; font:inherit; background:#fff; }
+    input[type=file] { padding:10px; }
+    button { width:100%; margin-top:18px; border:0; border-radius:9px; padding:14px; font-size:16px; font-weight:700; color:#fff; background:var(--navy); }
+    button:disabled { opacity:.55; }
+    footer { text-align:center; color:var(--muted); font-size:13px; padding:0 16px 28px; }
+    @media(max-width:520px) { .card { padding:17px; } .detail { display:block; } dd { text-align:left; margin-top:3px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>KATMAN College of Health Science and Technology</h1>
+    <p>Student Application Fee Payment</p>
+  </header>
+  <main>
+    <section class="card">
+      <h2>Application fee</h2>
+      <p class="amount">₦5,000</p>
+      <p class="hint">Pay by bank transfer to the college account below.</p>
+    </section>
+
+    <section class="card">
+      <h2>Zenith Bank transfer details</h2>
+      <dl>
+        <div class="detail"><dt>Bank</dt><dd>Zenith Bank</dd></div>
+        <div class="detail"><dt>Account name</dt><dd>KATMAN COLLEGE OF HEALTH SCIENCE AND TECHNOLOGY</dd></div>
+        <div class="detail"><dt>Account number</dt><dd>1228404083</dd></div>
+        <div class="detail"><dt>Amount</dt><dd>₦5,000</dd></div>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2>Submit payment evidence</h2>
+      <div class="notice">
+        After making the transfer, keep your bank receipt or transaction confirmation. Enter your application details and attach the receipt for the college to review.
+        <strong>Payment is not confirmed until an administrator verifies it.</strong>
+      </div>
+      <form id="receipt-form">
+        <label for="full-name">Student's full name</label>
+        <input id="full-name" name="full_name" autocomplete="name" required>
+
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+
+        <label for="phone">Phone number</label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+
+        <label for="application-ref">Application/reference number</label>
+        <input id="application-ref" name="application_reference" required>
+
+        <label for="programme">Programme applied for</label>
+        <input id="programme" name="programme" required>
+
+        <label for="transaction-ref">Bank transaction reference</label>
+        <input id="transaction-ref" name="transaction_reference" required>
+
+        <label for="receipt">Upload transfer receipt (PDF, JPG or PNG; maximum 5 MB)</label>
+        <input id="receipt" name="receipt" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" required>
+
+        <button type="submit" disabled>Receipt submission not yet connected</button>
+        <p class="hint">This page is a front-end template. Receipt uploads will only work after the website is connected to secure Supabase storage and an administrator review process.</p>
+      </form>
+    </section>
+  </main>
+  <footer>For assistance, contact the college through its officially published contact channels.</footer>
+  <script>
+    document.getElementById('receipt-form').addEventListener('submit', function (event) {
+      event.preventDefault();
+      alert('Receipt submission is not connected yet. Please contact the college for payment verification.');
+    });
+  </script>
+</body>
+</html>
